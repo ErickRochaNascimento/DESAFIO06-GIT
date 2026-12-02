@@ -176,6 +176,24 @@ def similaridade_cosseno(a: list[float], b: list[float]) -> float:
     return sum(float(x) * float(y) for x, y in zip(a, b)) / (norma_a * norma_b)
 
 
+def extrair_texto_resposta(resposta: Any) -> str:
+    """Retorna somente o texto da resposta, sem metadados do provedor."""
+    conteudo = getattr(resposta, "content", resposta)
+    if isinstance(conteudo, str):
+        return conteudo.strip()
+    if isinstance(conteudo, list):
+        blocos = []
+        for item in conteudo:
+            if isinstance(item, dict):
+                texto = item.get("text")
+                if isinstance(texto, str) and texto.strip():
+                    blocos.append(texto.strip())
+            elif isinstance(item, str) and item.strip():
+                blocos.append(item.strip())
+        return "\n\n".join(blocos)
+    return str(conteudo).strip()
+
+
 class BaseConhecimento:
     def __init__(self, embeddings: EmbeddingClient, *, pasta_docs: Path = PASTA_DOCS,
                  arquivo_indice: Path = ARQUIVO_INDICE, modelo: str | None = None,
@@ -266,8 +284,11 @@ def main() -> int:
                     )),
                     ("human", pergunta),
                 ])
-                print(getattr(resposta, "content", resposta))
-                print("Fontes recuperadas:", ", ".join(dict.fromkeys(r["metadata"]["source"] for r in resultados)))
+                print("\nResposta:\n")
+                print(extrair_texto_resposta(resposta))
+                print("\nDocumentos recuperados:")
+                for fonte in dict.fromkeys(r["metadata"]["source"] for r in resultados):
+                    print(f"- {fonte}")
             if args.pergunta is not None:
                 break
         return 0

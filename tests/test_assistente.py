@@ -7,7 +7,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from agente_pos_venda import AgentePosVenda, classificar_encaminhamento_risco
-from rag_pos_venda import BaseConhecimento, construir_ou_carregar_indice, dividir_texto
+from rag_pos_venda import (
+    BaseConhecimento, construir_ou_carregar_indice, dividir_texto,
+    extrair_texto_resposta,
+)
 
 
 class FakeEmbeddings:
@@ -69,6 +72,14 @@ class AssistenteTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_extrai_texto_gemini_sem_exibir_metadados(self):
+        resposta = SimpleNamespace(content=[{
+            "type": "text",
+            "text": "Resposta legível do modelo.",
+            "extras": {"signature": "metadado-que-nao-deve-aparecer"},
+        }])
+        self.assertEqual(extrair_texto_resposta(resposta), "Resposta legível do modelo.")
 
     def test_divide_texto_com_sobreposicao(self):
         chunks = dividir_texto("uma frase longa para dividir em blocos", tamanho=15, sobreposicao=4)

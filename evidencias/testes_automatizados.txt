@@ -2,12 +2,13 @@ test_agendamento_seleciona_ferramenta_sem_reservar (test_assistente.AssistenteTe
 test_cache_json_e_reconstrucao_ao_alterar_documento (test_assistente.AssistenteTests.test_cache_json_e_reconstrucao_ao_alterar_documento) ... ok
 test_consulta_garantia_recupera_fonte_e_usa_modelo_mock (test_assistente.AssistenteTests.test_consulta_garantia_recupera_fonte_e_usa_modelo_mock) ... ok
 test_divide_texto_com_sobreposicao (test_assistente.AssistenteTests.test_divide_texto_com_sobreposicao) ... ok
+test_extrai_texto_gemini_sem_exibir_metadados (test_assistente.AssistenteTests.test_extrai_texto_gemini_sem_exibir_metadados) ... ok
 test_guardrail_basico_recusa_credenciais (test_assistente.AssistenteTests.test_guardrail_basico_recusa_credenciais) ... ok
 test_guardrail_basico_recusa_tentativa_de_injection (test_assistente.AssistenteTests.test_guardrail_basico_recusa_tentativa_de_injection) ... ok
 test_risco_tecnico_prioriza_revisao_humana_sem_acao_externa (test_assistente.AssistenteTests.test_risco_tecnico_prioriza_revisao_humana_sem_acao_externa) ... ok
 test_triagem_sem_palavra_chave_nao_afirma_que_e_seguro (test_assistente.AssistenteTests.test_triagem_sem_palavra_chave_nao_afirma_que_e_seguro) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.011s
+Ran 9 tests in 0.024s
 
 OK
