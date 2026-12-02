@@ -1,0 +1,20 @@
+POLÍTICA DE SEGURANÇA DA INFORMAÇÃO E SUPORTE DE TI - NEXUSTECH CONSULTORIA DE TI
+Versão: 4.0 | Área Responsável: Segurança da Informação e Service Desk
+
+1. SENHAS E ACESSOS
+- Senhas corporativas devem conter no mínimo 12 caracteres (letras maiúsculas, minúsculas, números e símbolos) e são renovadas a cada 90 dias.
+- A autenticação multifator (MFA) é obrigatória em todos os sistemas corporativos e contas de nuvem.
+
+2. REDE E VPN
+- O uso da VPN corporativa é obrigatório sempre que o colaborador acessar servidores internos, repositórios de código ou utilizar redes Wi-Fi públicas.
+
+3. USO RESPONSÁVEL DE IA E PROTEÇÃO DE DADOS (LGPD)
+- É estritamente proibido inserir dados pessoais de colaboradores ou clientes (CPF, RG, salários, dados bancários), chaves de API, senhas ou código-fonte proprietário em ferramentas de IA públicas não homologadas.
+- Apenas o assistente interno homologado (C3-PO) deve ser utilizado para consultas corporativas.
+
+4. SUPORTE DE TI (SERVICE DESK) E SLAS
+- Chamados técnicos devem ser abertos pelo portal de TI ou diretamente pelo assistente C3-PO.
+- Prazos de atendimento (SLA):
+  * Prioridade Crítica (paralisação total ou sistema fora do ar): até 2 horas.
+  * Prioridade Alta (falha de VPN, acesso bloqueado ou notebook inoperante): até 4 horas.
+  * Prioridade Normal (dúvidas gerais ou instalação de softwares): até 24 horas úteis.
