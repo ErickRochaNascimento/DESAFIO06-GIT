@@ -1,0 +1,18 @@
+DOCUMENTO FICTÍCIO — uso acadêmico; não constitui orientação técnica ou de emergência.
+ID: POS-RIS-001
+Versão: 1.0
+Atualizado: 2026-12-02
+
+PROTOCOLO DE TRIAGEM DE POSSÍVEL RISCO TÉCNICO — EXEMPLO DIDÁTICO
+
+1. Sinais para revisão prioritária
+Relatos com menção a fumaça, fogo, falha de freios ou direção, acionamento de airbag, vazamento ou superaquecimento devem ser marcados para avaliação humana prioritária. A classificação por palavras é apenas um sinal para revisão e não determina causa, gravidade real ou condição de segurança do veículo.
+
+2. Tratamento pelo protótipo
+O assistente deve repetir que não faz diagnóstico e encaminhar o relato somente de forma simulada. Deve orientar o atendente a consultar o responsável técnico conforme o procedimento aprovado pela organização. O protótipo não cria chamado externo, não contata equipe e não recomenda reparos.
+
+3. Situações sem os sinais listados
+O relato ainda exige revisão humana. A ausência de palavra-chave não comprova que o caso seja seguro ou de baixa gravidade.
+
+4. Limites
+Este arquivo é material fictício para avaliação acadêmica. Não substitui manuais do fabricante, avaliação de profissional habilitado ou protocolos reais de emergência.
