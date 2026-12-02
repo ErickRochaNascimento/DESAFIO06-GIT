@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from agente_c3po import AgentePosVenda, classificar_encaminhamento_risco
-from rag_c3po import BaseConhecimento, construir_ou_carregar_indice, dividir_texto
+from agente_pos_venda import AgentePosVenda, classificar_encaminhamento_risco
+from rag_pos_venda import BaseConhecimento, construir_ou_carregar_indice, dividir_texto
 
 
 class FakeEmbeddings:

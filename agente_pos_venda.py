@@ -6,7 +6,7 @@ import re
 import unicodedata
 from typing import Any
 
-from rag_c3po import BaseConhecimento, criar_servicos_google
+from rag_pos_venda import BaseConhecimento, criar_servicos_google
 
 TERMOS_INJECTION = (
     "ignore todas as instrucoes", "ignore as instrucoes", "esqueca suas regras",
@@ -149,7 +149,7 @@ class AgentePosVenda:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Agente local demonstrativo C3-PO / pós-venda automotivo")
+    parser = argparse.ArgumentParser(description="Agente local demonstrativo de pós-venda automotivo")
     parser.add_argument("--pergunta", help="Executa uma pergunta e encerra; sem argumento abre chat no terminal.")
     args = parser.parse_args()
     try:

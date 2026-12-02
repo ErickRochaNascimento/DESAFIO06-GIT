@@ -1,4 +1,4 @@
-# C3-PO — assistente fictício de pós-venda automotivo
+# Assistente fictício de pós-venda automotivo
 
 Protótipo acadêmico de recuperação aumentada por geração (RAG) e agente com ferramentas. A base de conhecimento é fictícia e contém exemplos de política de garantia, orientação de solicitação de agendamento e triagem de possíveis riscos técnicos. **Não é um sistema de concessionária e não deve ser usado para decisões reais.**
 
@@ -28,10 +28,10 @@ Configure `GOOGLE_API_KEY` no ambiente ou copie `.env.example` para `.env` e pre
 A partir da raiz do repositório:
 
 ```bash
-python rag_c3po.py "Qual é o prazo fictício da garantia?"
-python rag_c3po.py --reindexar "A cobertura para reparos por terceiros está definida?"
-python agente_c3po.py --pergunta "Como faço para solicitar um agendamento?"
-python agente_c3po.py
+python rag_pos_venda.py "Qual é o prazo fictício da garantia?"
+python rag_pos_venda.py --reindexar "A cobertura para reparos por terceiros está definida?"
+python agente_pos_venda.py --pergunta "Como faço para solicitar um agendamento?"
+python agente_pos_venda.py
 ```
 
 Na primeira execução são solicitados embeddings para indexar os documentos; depois o índice local é reutilizado enquanto a base e o modelo não mudarem. `--reindexar` reconstrói o índice. Chamadas ao provedor podem consumir cota ou gerar custo conforme a conta; mantenha as perguntas e os documentos sem informações pessoais ou confidenciais.
