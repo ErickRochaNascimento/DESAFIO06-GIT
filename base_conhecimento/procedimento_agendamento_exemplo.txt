@@ -1,0 +1,15 @@
+DOCUMENTO FICTÍCIO — uso acadêmico; não representa procedimento de empresa real.
+ID: POS-AGE-001
+Versão: 1.0
+Atualizado: 2026-12-02
+
+PROCEDIMENTO DE SOLICITAÇÃO DE AGENDAMENTO — EXEMPLO DIDÁTICO
+
+1. Coleta mínima
+Para preparar uma solicitação fictícia, o atendente pode anotar o tipo de serviço desejado e uma ou mais datas/turnos preferidos. Não solicitar CPF, endereço, telefone ou placa em uma demonstração acadêmica.
+
+2. Confirmação
+A disponibilidade real não é consultada por este protótipo. A solicitação deve ser encaminhada a um atendente autorizado, que verificará agenda e confirmará o horário por canal corporativo aprovado.
+
+3. Limites do assistente
+O assistente pode explicar os passos, mas não consulta calendário, não reserva horário e não afirma que um agendamento foi concluído. Se faltarem informações ou o pedido exigir disponibilidade real, solicitar revisão humana.
