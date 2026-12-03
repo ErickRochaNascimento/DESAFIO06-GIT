@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 PASTA_DOCS = ROOT / "base_conhecimento"
 ARQUIVO_INDICE = ROOT / ".cache" / "indice_vetorial.json"
 MODELO_EMBEDDING = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
+MODELO_CHAT_PADRAO = "gemini-3.5-flash-lite"
 TAMANHO_TRECHO = 700
 SOBREPOSICAO = 100
 LIMIAR_SIMILARIDADE = 0.10  # valor inicial de protótipo; requer calibração com avaliação real
@@ -243,7 +244,7 @@ def criar_servicos_google() -> tuple[EmbeddingClient, Any]:
     except ImportError as exc:
         raise RuntimeError("Instale as dependências com: python -m pip install -r requirements.txt") from exc
     modelo_embedding = os.getenv("GEMINI_EMBEDDING_MODEL", MODELO_EMBEDDING)
-    modelo_chat = os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash")
+    modelo_chat = os.getenv("GEMINI_CHAT_MODEL", MODELO_CHAT_PADRAO)
     embeddings = GoogleGenerativeAIEmbeddings(model=modelo_embedding)
     llm = ChatGoogleGenerativeAI(
         model=modelo_chat, temperature=0.1, timeout=30, max_retries=1,

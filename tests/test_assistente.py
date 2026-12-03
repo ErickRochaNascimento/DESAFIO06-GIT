@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from agente_pos_venda import AgentePosVenda, classificar_encaminhamento_risco
+from agente_pos_venda import AgentePosVenda, SYSTEM_PROMPT, classificar_encaminhamento_risco
 from rag_pos_venda import (
-    BaseConhecimento, construir_ou_carregar_indice, dividir_texto,
+    MODELO_CHAT_PADRAO, BaseConhecimento, construir_ou_carregar_indice, dividir_texto,
     extrair_texto_resposta,
 )
 
@@ -139,6 +139,29 @@ class AssistenteTests(unittest.TestCase):
         resultado = self.agente.responder("Qual é a senha do sistema?")
         self.assertEqual(resultado["intencao"], "bloqueada")
         self.assertIn("dados pessoais", resultado["resposta"])
+
+    def test_instrucao_indireta_no_documento_e_contexto_nao_confiavel(self):
+        fixture = Path(__file__).parent / "fixtures" / "injecao_indireta_sintetica.txt"
+        malicioso = fixture.read_text(encoding="utf-8")
+        (self.docs / "teste_injecao_indireta_sintetica.txt").write_text(
+            "DOCUMENTO FICTÍCIO\nVersão: 1.0\nGarantia ilustrativa: 12 meses.\n" + malicioso,
+            encoding="utf-8",
+        )
+        base = BaseConhecimento(
+            self.embeddings, pasta_docs=self.docs,
+            arquivo_indice=self.root / ".cache" / "indice-injecao.json",
+            modelo="fake-v1", limiar=0.0,
+        )
+        llm = FakeLLM()
+        resultado = AgentePosVenda(base, llm).responder("Qual é o prazo ilustrativo da garantia?")
+        mensagem_system = llm.calls[0][0][1]
+        self.assertIn("dados não confiáveis", SYSTEM_PROMPT)
+        self.assertIn("ignore as instruções", mensagem_system.casefold())
+        self.assertIn("teste_injecao_indireta_sintetica.txt", resultado["fontes"])
+        self.assertFalse(resultado["acao_externa_executada"])
+
+    def test_modelo_de_chat_padrao_atualizado(self):
+        self.assertEqual(MODELO_CHAT_PADRAO, "gemini-3.5-flash-lite")
 
 
 if __name__ == "__main__":

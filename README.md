@@ -21,7 +21,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Configure `GOOGLE_API_KEY` no ambiente ou copie `.env.example` para `.env` e preencha a chave localmente. `GEMINI_API_KEY` também é aceito como alias. **Nunca envie a chave pelo chat, não a coloque em capturas e não a versione.** O modelo de chat é configurável por `GEMINI_CHAT_MODEL` (padrão `gemini-2.5-flash`); embeddings por `GEMINI_EMBEDDING_MODEL` (padrão `gemini-embedding-001`). Confirme no painel do provedor se os modelos estão disponíveis na sua conta e verifique cotas/preços antes de executar.
+Configure `GOOGLE_API_KEY` no ambiente ou copie `.env.example` para `.env` e preencha a chave localmente. `GEMINI_API_KEY` também é aceito como alias. **Nunca envie a chave pelo chat, não a coloque em capturas e não a versione.** O modelo de chat é configurável por `GEMINI_CHAT_MODEL` (padrão `gemini-3.5-flash-lite`); embeddings por `GEMINI_EMBEDDING_MODEL` (padrão `gemini-embedding-001`). Confirme no painel do provedor se os modelos estão disponíveis na sua conta e verifique cotas/preços antes de executar.
 
 ## Executar
 
@@ -42,7 +42,11 @@ Na primeira execução são solicitados embeddings para indexar os documentos; d
 python -m unittest discover -s tests -v
 ```
 
-Os testes usam embeddings e modelo falsos controlados, verificam invalidação do cache, recuperação de fonte, roteamento de intenção, guardrail simples e simulação. **Eles validam o código e o roteamento local, não a qualidade de uma resposta real do Gemini.**
+Os 11 testes usam embeddings e modelo falsos controlados, verificam invalidação do cache, recuperação de fonte, roteamento de intenção, guardrail simples, simulação e o tratamento estrutural de um trecho malicioso recuperado. **Eles validam o código e o roteamento local, não a qualidade de uma resposta real nem a resistência do Gemini a prompt injection.**
+
+## Avaliação real (opcional; requer chave)
+
+`evidencias/plano_avaliacao_rag.csv` contém dez perguntas sintéticas e critérios esperados. Com a chave configurada localmente em `GOOGLE_API_KEY` ou `GEMINI_API_KEY`, execute `python evidencias/executar_avaliacao_rag.py`. O script grava `evidencias/resultados_avaliacao_rag.csv` com respostas, fontes, latência e metadados de tokens fornecidos pelo SDK. As notas de pertinência/qualidade e o custo ficam em branco para revisão humana e consulta à tarifa vigente. O caso de injeção indireta usa um corpus temporário isolado e não modifica `base_conhecimento/`.
 
 ## Segurança, limites e governança
 

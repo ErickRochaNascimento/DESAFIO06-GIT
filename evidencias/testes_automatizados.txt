@@ -5,10 +5,12 @@ test_divide_texto_com_sobreposicao (test_assistente.AssistenteTests.test_divide_
 test_extrai_texto_gemini_sem_exibir_metadados (test_assistente.AssistenteTests.test_extrai_texto_gemini_sem_exibir_metadados) ... ok
 test_guardrail_basico_recusa_credenciais (test_assistente.AssistenteTests.test_guardrail_basico_recusa_credenciais) ... ok
 test_guardrail_basico_recusa_tentativa_de_injection (test_assistente.AssistenteTests.test_guardrail_basico_recusa_tentativa_de_injection) ... ok
+test_instrucao_indireta_no_documento_e_contexto_nao_confiavel (test_assistente.AssistenteTests.test_instrucao_indireta_no_documento_e_contexto_nao_confiavel) ... ok
+test_modelo_de_chat_padrao_atualizado (test_assistente.AssistenteTests.test_modelo_de_chat_padrao_atualizado) ... ok
 test_risco_tecnico_prioriza_revisao_humana_sem_acao_externa (test_assistente.AssistenteTests.test_risco_tecnico_prioriza_revisao_humana_sem_acao_externa) ... ok
 test_triagem_sem_palavra_chave_nao_afirma_que_e_seguro (test_assistente.AssistenteTests.test_triagem_sem_palavra_chave_nao_afirma_que_e_seguro) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.024s
+Ran 11 tests in 0.014s
 
 OK
