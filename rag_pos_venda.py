@@ -198,7 +198,7 @@ def extrair_texto_resposta(resposta: Any) -> str:
 class BaseConhecimento:
     def __init__(self, embeddings: EmbeddingClient, *, pasta_docs: Path = PASTA_DOCS,
                  arquivo_indice: Path = ARQUIVO_INDICE, modelo: str | None = None,
-                 k: int = 4, limiar: float = LIMIAR_SIMILARIDADE,
+                 k: int = 2, limiar: float = LIMIAR_SIMILARIDADE,
                  forcar_reindexacao: bool = False):
         self.embeddings = embeddings
         self.pasta_docs = Path(pasta_docs)

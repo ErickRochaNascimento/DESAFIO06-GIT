@@ -166,17 +166,24 @@ def main() -> int:
             inicio = time.perf_counter()
             resultado = agente.responder(mensagem)
             latencia_ms = round((time.perf_counter() - inicio) * 1000)
+            if resultado["intencao"] == "bloqueada":
+                estado = "bloqueado"
+            elif resultado["intencao"] == "possivel_risco_tecnico":
+                estado = "revisao_humana"
+            else:
+                estado = "respondido"
             registrar_interacao(
                 pergunta=mensagem,
                 intencao=resultado["intencao"],
                 ferramenta=resultado["ferramenta"],
+                estado=estado,
                 fontes=resultado.get("fontes") or [],
                 resposta=resultado["resposta"],
                 requer_revisao_humana=resultado.get("requer_revisao_humana", True),
                 acao_externa_executada=resultado.get("acao_externa_executada", False),
                 latencia_ms=latencia_ms,
-                tokens_entrada=None,
-                tokens_saida=None,
+                tokens_entrada=resultado.get("tokens_entrada"),
+tokens_saida=resultado.get("tokens_saida"),
             )
             print(f"\n[Ferramenta: {resultado['ferramenta']} | Intenção: {resultado['intencao']}]")
             print(resultado["resposta"])
