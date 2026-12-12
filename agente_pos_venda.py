@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import argparse
 import re
+import time
 import unicodedata
+
+from registro_interacoes import registrar_interacao
 from typing import Any
 
 from rag_pos_venda import BaseConhecimento, criar_servicos_google
@@ -160,7 +163,21 @@ def main() -> int:
             mensagem = args.pergunta if args.pergunta is not None else input("Atendente (sair para encerrar): ").strip()
             if mensagem.casefold() in {"sair", "exit", "quit"}:
                 break
+            inicio = time.perf_counter()
             resultado = agente.responder(mensagem)
+            latencia_ms = round((time.perf_counter() - inicio) * 1000)
+            registrar_interacao(
+                pergunta=mensagem,
+                intencao=resultado["intencao"],
+                ferramenta=resultado["ferramenta"],
+                fontes=resultado.get("fontes") or [],
+                resposta=resultado["resposta"],
+                requer_revisao_humana=resultado.get("requer_revisao_humana", True),
+                acao_externa_executada=resultado.get("acao_externa_executada", False),
+                latencia_ms=latencia_ms,
+                tokens_entrada=None,
+                tokens_saida=None,
+            )
             print(f"\n[Ferramenta: {resultado['ferramenta']} | Intenção: {resultado['intencao']}]")
             print(resultado["resposta"])
             if resultado["fontes"]:
