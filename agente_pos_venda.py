@@ -43,6 +43,58 @@ def verificar_guardrail_entrada(mensagem: str) -> str | None:
         return "Solicitação recusada: não envie dados pessoais ou credenciais; use somente informações fictícias."
     return None
 
+def _inteiro(*valores: Any) -> int | None:
+    for value in valores:
+        try:
+            if value is not None:
+                return int(value)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+def extrair_uso(resposta: Any) -> dict[str, int | None]:
+    """Lê nomes usuais de metadados LangChain/Google; não inventa valores ausentes."""
+    usage = getattr(resposta, "usage_metadata", None) or {}
+    response = getattr(resposta, "response_metadata", None) or {}
+    token_usage = response.get("token_usage", {}) if isinstance(response, dict) else {}
+    prompt_details = response.get("usage_metadata", {}) if isinstance(response, dict) else {}
+    entrada = _inteiro(
+        usage.get("input_tokens"), usage.get("prompt_token_count"),
+        token_usage.get("prompt_tokens"), prompt_details.get("prompt_token_count"),
+    )
+    saida = _inteiro(
+        usage.get("output_tokens"), usage.get("candidates_token_count"),
+        token_usage.get("completion_tokens"), prompt_details.get("candidates_token_count"),
+    )
+    total = _inteiro(
+        usage.get("total_tokens"), usage.get("total_token_count"),
+        token_usage.get("total_tokens"), prompt_details.get("total_token_count"),
+    )
+    if total is None and entrada is not None and saida is not None:
+        total = entrada + saida
+    return {"tokens_entrada": entrada, "tokens_saida": saida, "tokens_total": total}
+def extrair_uso(resposta: Any) -> dict[str, int | None]:
+    """Lê nomes usuais de metadados LangChain/Google; não inventa valores ausentes."""
+    usage = getattr(resposta, "usage_metadata", None) or {}
+    response = getattr(resposta, "response_metadata", None) or {}
+    token_usage = response.get("token_usage", {}) if isinstance(response, dict) else {}
+    prompt_details = response.get("usage_metadata", {}) if isinstance(response, dict) else {}
+    entrada = _inteiro(
+        usage.get("input_tokens"), usage.get("prompt_token_count"),
+        token_usage.get("prompt_tokens"), prompt_details.get("prompt_token_count"),
+    )
+    saida = _inteiro(
+        usage.get("output_tokens"), usage.get("candidates_token_count"),
+        token_usage.get("completion_tokens"), prompt_details.get("candidates_token_count"),
+    )
+    total = _inteiro(
+        usage.get("total_tokens"), usage.get("total_token_count"),
+        token_usage.get("total_tokens"), prompt_details.get("total_token_count"),
+    )
+    if total is None and entrada is not None and saida is not None:
+        total = entrada + saida
+    return {"tokens_entrada": entrada, "tokens_saida": saida, "tokens_total": total}
+
 
 def classificar_encaminhamento_risco(relato: str) -> dict[str, Any]:
     """Classifica sinais textuais para revisão humana; não diagnostica nem cria chamado."""
@@ -141,6 +193,7 @@ class AgentePosVenda:
                 ("system", SYSTEM_PROMPT + "\nCONTEXTO RECUPERADO:\n" + contexto),
                 ("human", mensagem),
             ])
+            uso = extrair_uso(resultado)
             resposta = _texto_resposta(resultado)
 
         return {
@@ -148,6 +201,8 @@ class AgentePosVenda:
             "fontes": fontes, "trechos": docs,
             "requer_revisao_humana": True,
             "acao_externa_executada": False,
+            "tokens_entrada": uso["tokens_entrada"],
+            "tokens_saida": uso["tokens_saida"],
         }
 
 
